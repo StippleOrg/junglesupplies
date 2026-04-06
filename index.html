@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jungle Supplies - Reseller Onboarding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans">
+    <nav class="p-6 border-b border-stone-200 bg-white">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <span class="text-2xl font-bold text-green-800 tracking-tight">jungle supplies</span>
+            <span class="text-sm text-stone-500">Sydney Reseller Program</span>
+        </div>
+    </nav>
+
+    <main class="max-w-2xl mx-auto py-16 px-6">
+        <div id="onboarding-step-1" class="space-y-8">
+            <div class="space-y-2">
+                <h1 class="text-4xl font-extrabold tracking-tight">Welcome to the Jungle.</h1>
+                <p class="text-lg text-stone-600">Let's get your Sydney-based reseller account set up.</p>
+            </div>
+
+            <form id="signup-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Business Name</label>
+                    <input type="text" id="business-name" required class="w-full p-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-green-600 outline-none" placeholder="e.g. Bondi Hiking Co.">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Email Address</label>
+                    <input type="email" id="email" required class="w-full p-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-green-600 outline-none" placeholder="you@example.com">
+                </div>
+                <button type="submit" class="w-full bg-green-700 text-white font-bold py-4 rounded-lg hover:bg-green-800 transition-colors">
+                    Start Onboarding
+                </button>
+            </form>
+        </div>
+
+        <div id="onboarding-step-2" class="hidden space-y-8">
+            <div class="space-y-2">
+                <h2 class="text-3xl font-bold">Step 2: Local NSW Compliance</h2>
+                <p class="text-stone-600">Verify your ABN and Sydney service area.</p>
+            </div>
+            <div class="p-8 border-2 border-dashed border-stone-300 rounded-xl text-center">
+                <p class="text-stone-500 mb-4">ABN Verification & Region Mapping</p>
+                <button id="complete-step-2" class="bg-stone-900 text-white px-8 py-3 rounded-lg font-medium">Verify & Continue</button>
+            </div>
+        </div>
+
+        <div id="onboarding-success" class="hidden space-y-6 text-center py-12">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 text-green-700 rounded-full mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h2 class="text-3xl font-bold">You're all set!</h2>
+            <p class="text-stone-600">Your reseller dashboard is being prepared. We'll notify you when your first NSW-trail ready shipment is available.</p>
+        </div>
+    </main>
+
+    <footer class="max-w-5xl mx-auto py-12 px-6 border-t border-stone-200 mt-20 text-stone-500 text-sm flex justify-between">
+        <p>&copy; 2024 jungle supplies Sydney. All rights reserved.</p>
+        <p>Built by <a href="https://stipple.sh" class="underline hover:text-stone-800">Stipple.sh</a></p>
+    </footer>
+
+    <script>
+        // Simple event tracking simulation
+        async function trackEvent(eventName, metadata = {}) {
+            console.log(`[Tracking] ${eventName}`, metadata);
+            // In a real app, this would call an API route that inserts into co_junglesupplies_onboarding_events
+            // For this MVP, we log to console to demonstrate the funnel logic
+        }
+
+        const signupForm = document.getElementById('signup-form');
+        const step1 = document.getElementById('onboarding-step-1');
+        const step2 = document.getElementById('onboarding-step-2');
+        const success = document.getElementById('onboarding-success');
+        const completeStep2 = document.getElementById('complete-step-2');
+
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const business = document.getElementById('business-name').value;
+            
+            trackEvent('onboarding_signup', { email, business });
+            trackEvent('onboarding_started');
+            
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+        });
+
+        completeStep2.addEventListener('click', () => {
+            trackEvent('onboarding_completed', { region: 'Sydney' });
+            step2.classList.add('hidden');
+            success.classList.remove('hidden');
+        });
+
+        // Initial view
+        window.addEventListener('load', () => {
+            trackEvent('content_viewed', { page: 'onboarding_index' });
+        });
+    </script>
+</body>
+</html>
